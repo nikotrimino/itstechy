@@ -394,13 +394,67 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(12px);-webkit-b
 html{scroll-behavior:smooth;scroll-padding-top:80px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .vid{position:relative}
 .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(8,10,12,.62);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
-.soon .pill{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#e5e5ea}
+.soon .sl2{font-size:clamp(17px,1.8vw,21px);font-weight:600;letter-spacing:-.015em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .soon h3{margin:0;font-size:clamp(26px,4vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05;color:#fff}
 .soon p{margin:0;font-size:clamp(14px,1.6vw,17px);color:#a1a1a6;max-width:40ch}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:1180px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.toast{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .navin nav a{white-space:nowrap}@media(max-width:1080px){.navin nav{display:none}}@media(max-width:900px){.navin nav{display:none}.fut{grid-template-columns:repeat(2,minmax(0,1fr))}.lg{grid-template-columns:repeat(2,minmax(0,1fr))}.calc,.bento,.vgrid,.get{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
 @media(max-width:700px){.it{flex-basis:100%}.pf i{width:46px;height:46px;border-radius:14px}.pf i svg{width:23px;height:23px}.pf{font-size:11px}.msgs{height:360px}.m{font-size:14px}.fut,.plans,.steps,.gl,.wl{grid-template-columns:minmax(0,1fr)}.lgc{padding:28px 12px 22px}.lgc .lm{font-size:22px}.lgc .lm svg{height:32px}.lgc .lm svg.aws{height:52px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.navin .r a:first-child{display:none}.navin{gap:16px}.tbl>div{padding:14px 12px;font-size:14px}.tbl .h b{font-size:32px}.wf span:last-child{display:none}.sl div{grid-template-columns:76px minmax(0,1fr) 58px;gap:10px}}
+
+/* mobile menu */
+.hb{display:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.1);cursor:pointer;position:relative;flex:none}
+.hb i{position:absolute;left:12px;width:16px;height:1.6px;border-radius:2px;background:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1),top .3s}
+.hb i:first-child{top:16px}.hb i:last-child{top:22px}
+.hb[aria-expanded=true] i:first-child{top:19px;transform:rotate(45deg)}.hb[aria-expanded=true] i:last-child{top:19px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:calc(70px + env(safe-area-inset-top,0px)) 0 0;z-index:29;background:rgba(0,0,0,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);color:#f5f5f7;padding:12px 24px calc(32px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow-y:auto;opacity:0;transform:translateY(-8px);transition:opacity .28s,transform .28s}
+.mnav.on{opacity:1;transform:none}
+.mnav[hidden]{display:none}
+.mnav nav{display:flex;flex-direction:column}
+.mnav nav a{font-size:26px;font-weight:600;letter-spacing:-.03em;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mact{display:grid;gap:12px;margin-top:28px}
+.mact .btn{width:100%;height:52px;font-size:17px}
+.mact .btn.ol{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);background:transparent}
+body.mo{overflow:hidden}
+@media(max-width:1080px){.hb{display:block}.navin .r>a{display:none}}
+@media(max-width:700px){
+.navin{height:64px}.mnav{inset:calc(64px + env(safe-area-inset-top,0px)) 0 0}
+.navin .r{gap:10px}.navin .btn{height:38px;padding:0 15px;font-size:14px}
+.mark{font-size:21px}
+/* hero devices: one full device per swipe */
+.devfit{padding:0 0 8px;scroll-padding:0}
+.devs{gap:0}
+.dv{width:100vw;flex:none;scroll-snap-align:center;justify-content:flex-start;gap:16px}
+.phn{zoom:1.14}
+.lap{width:354px}.lid{width:340px;height:400px;padding:8px 8px 12px}.base{width:354px}
+.ytb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px}
+.ytv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 10px;align-items:start}
+.ytp{grid-row:span 2}
+.ytv b{font-size:12px}.ytv span{font-size:10.5px}
+.ytc>b{font-size:12px;margin-bottom:6px}
+.m.cm{font-size:12.5px;gap:8px}.m.cm div b{font-size:11px}.m.cm em{width:20px;height:20px;font-size:10px}.m.cm.rep{padding-left:22px}
+.bbar span{font-size:10px}
+.swipe{font-size:15px;margin-top:18px}
+.stats div span{font-size:16px}
+/* type */
+.lead,.sh p{font-size:18px}
+.cnote span{font-size:16px}
+.tbl>div{font-size:15px}
+footer{font-size:14px}footer a{font-size:15px}
+/* future of sales: compact 2-up grid */
+.fut{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;margin-top:40px}
+.ft{padding:20px 16px;border-radius:20px}
+.ft .n{font-size:30px}
+.ft b{font-size:16px;margin-top:10px;line-height:1.25}
+.ft span{font-size:14px;line-height:1.4}
+/* pricing: swipe between plans */
+.plans{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:40px calc(-1*max(4vw,16px)) 0;padding:18px max(4vw,16px) 6px;scrollbar-width:none}
+.plans::-webkit-scrollbar{display:none}
+.pl{flex:0 0 84%;scroll-snap-align:center;padding:26px}
+.pswipe{display:block;text-align:center}
+.capn span{font-size:15px}.cap{font-size:17px}
+.ytc .msgs{justify-content:flex-start}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -411,8 +465,9 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}@media(prefers-reduced-motio
 <div class="nav pad"><div class="wrap navin">
 <a class="mark" href="#top"><svg class="logo"><use href="#logo"/></svg>Techy</a>
 <nav><a href="#why">Why Techy</a><a href="#cost">Cost</a><a href="#channels">Channels</a><a href="#voice">Brand voice</a><a href="#onboard">How it works</a><a href="#pricing">Pricing</a></nav>
-<div class="r"><a href="#pricing">Sign in</a><button class="btn w" data-demo><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>See a demo</button></div>
+<div class="r"><a href="#pricing">Sign in</a><button class="btn w" data-demo><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>See a demo</button><button class="hb" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
 </div></div>
+<div class="mnav" id="mnav" hidden><nav><a href="#why">Why Techy</a><a href="#cost">Cost</a><a href="#channels">Channels</a><a href="#voice">Brand voice</a><a href="#onboard">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><div class="mact"><a class="btn ol" href="#pricing">Sign in</a><button class="btn w" data-demo><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>See a demo</button></div></div>
 
 <header class="hero pad" id="top">
 <h1>Replace your sales team.<span class="g">Or supercharge it.</span></h1>
@@ -543,7 +598,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}@media(prefers-reduced-motio
 
 <section class="sec pad grey" id="pricing"><div class="wrap">
 <div class="sh"><h2>Pick a plan. Start selling today.</h2><p>Monthly packages that save more as you grow, or pay as you go.</p><div class="pch"><div class="pchi"><i style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i><i style="background:linear-gradient(135deg,#00b2ff,#006aff)"><svg viewBox="0 0 24 24"><path d="M.001 11.639C.001 4.949 5.241 0 12.001 0S24 4.95 24 11.639c0 6.689-5.24 11.638-12 11.638-1.21 0-2.38-.16-3.47-.46a.96.96 0 00-.64.05l-2.39 1.05a.96.96 0 01-1.35-.85l-.07-2.14a.97.97 0 00-.32-.68A11.39 11.389 0 01.002 11.64zm8.32-2.19l-3.52 5.6c-.35.53.32 1.139.82.75l3.79-2.87c.26-.2.6-.2.87 0l2.8 2.1c.84.63 2.04.4 2.6-.48l3.52-5.6c.35-.53-.32-1.13-.82-.75l-3.79 2.87c-.25.2-.6.2-.86 0l-2.8-2.1a1.8 1.8 0 00-2.61.48z"/></svg></i><i style="background:#111"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></i><i style="background:#ff0033"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></i><i style="background:linear-gradient(180deg,#5af575,#0bbf3a)"><svg class="smsb" viewBox="3 3.6 18 15.6"><path d="M12 4.154a8.809 7.337 0 0 1 8.809 7.338A8.809 7.337 0 0 1 12 18.828a8.809 7.337 0 0 1-2.492-.303A8.656 7.337 0 0 1 5.93 19.93a9.929 7.337 0 0 0 1.54-2.155 8.809 7.337 0 0 1-4.279-6.283A8.809 7.337 0 0 1 12 4.154"/></svg></i><i style="background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 6px 16px -8px rgba(0,0,0,.35)"><svg viewBox="0 0 24 24" style="fill:#ea4335"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></i></div><p><b>All 6 channels included with every plan.</b> Use them all or just the ones you need.</p></div></div>
-<div class="plans" id="plans"></div>
+<div class="plans" id="plans"></div><p class="swipe pswipe">Swipe to compare plans →</p>
 <div class="entp"><div><h3>Enterprise</h3><p>100,000+ messages a month, multiple brands, dedicated sending infrastructure, SSO and a dedicated success manager.</p></div><a class="btn" href="#contact">Get a custom plan</a></div>
 </div></section>
 
@@ -600,7 +655,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}@media(prefers-reduced-motio
 <dialog id="demo" aria-label="Techy demo video"><div class="dwrap">
 <button class="x" aria-label="Close" data-close>×</button>
 <div class="dbox">
-<div class="vid"><div class="play"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></div><span><b>Demo video goes here.</b> 60–90 sec screen recording of Techy answering and closing sales across Instagram, TikTok, text and email.</span><div class="soon"><span class="pill">Coming soon</span><h3>The Techy demo is almost here.</h3><p>We’re putting the finishing touches on it. Want Techy selling for you now? Get started below.</p></div></div>
+<div class="vid"><div class="play"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></div><span><b>Demo video goes here.</b> 60–90 sec screen recording of Techy answering and closing sales across Instagram, TikTok, text and email.</span><div class="soon"><span class="sl2">Coming soon</span><h3>The Techy demo is almost here.</h3><p>We’re putting the finishing touches on it. Want Techy selling for you now? Get started below.</p></div></div>
 <div class="dft"><div><b>Ready to put Techy to work?</b><small>Go live in 24 hours.</small></div><a class="btn w" href="#pricing" data-close>Get started</a><a class="btn ol" href="#pricing" data-close>See pricing</a></div>
 </div></div></dialog>
 
@@ -696,6 +751,13 @@ form.addEventListener('submit',async e=>{e.preventDefault();$('ferr').textConten
  if(saved){$('fokT').textContent='Got it, '+lead.name.split(' ')[0]+'!';$('fok').hidden=false}
  else $('ferr').textContent='Sorry, that didn’t send. Please try again in a moment.'});
 form.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>el.classList.remove('bad')));
+
+const hb=$('hb'),mn=$('mnav');
+function mset(o){hb.setAttribute('aria-expanded',o);document.body.classList.toggle('mo',o);if(o){mn.hidden=false;requestAnimationFrame(()=>mn.classList.add('on'))}else{mn.classList.remove('on');setTimeout(()=>{if(!mn.classList.contains('on'))mn.hidden=true},280)}}
+hb.addEventListener('click',()=>mset(hb.getAttribute('aria-expanded')!=='true'));
+mn.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>mset(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')mset(false)});
+if(matchMedia('(max-width:700px)').matches){requestAnimationFrame(()=>{const pl=$('plans'),f=pl.querySelector('.pl.f');if(f)pl.scrollLeft=f.offsetLeft-(pl.clientWidth-f.clientWidth)/2})}
 const dlg=$('demo');
 document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}));
 dlg.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>dlg.close()));
