@@ -391,6 +391,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(12px);-webkit-b
 .dft .btn{height:42px;font-size:15px}
 .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer;z-index:2}
 .dwrap{position:relative}
+.x:focus{outline:none}.x:focus-visible{outline:2px solid #2fd3e6;outline-offset:2px}
 html{scroll-behavior:smooth;scroll-padding-top:80px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .vid{position:relative}
 .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(8,10,12,.62);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
@@ -426,14 +427,7 @@ body.mo{overflow:hidden}
 .devs{gap:0}
 .dv{width:100vw;flex:none;scroll-snap-align:center;justify-content:flex-start;gap:16px}
 .phn{zoom:1.14}
-.lap{width:354px}.lid{width:340px;height:400px;padding:8px 8px 12px}.base{width:354px}
-.ytb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px}
-.ytv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 10px;align-items:start}
-.ytp{grid-row:span 2}
-.ytv b{font-size:12px}.ytv span{font-size:10.5px}
-.ytc>b{font-size:12px;margin-bottom:6px}
-.m.cm{font-size:12.5px;gap:8px}.m.cm div b{font-size:11px}.m.cm em{width:20px;height:20px;font-size:10px}.m.cm.rep{padding-left:22px}
-.bbar span{font-size:10px}
+.lap{zoom:.72;margin-block:auto}
 .swipe{font-size:15px;margin-top:18px}
 .stats div span{font-size:16px}
 /* type */
@@ -452,8 +446,26 @@ footer{font-size:14px}footer a{font-size:15px}
 .plans::-webkit-scrollbar{display:none}
 .pl{flex:0 0 84%;scroll-snap-align:center;padding:26px}
 .pswipe{display:block;text-align:center}
-.capn span{font-size:15px}.cap{font-size:17px}
-.ytc .msgs{justify-content:flex-start}
+.cap{font-size:17px}
+.hsw span{color:#f5f5f7;font-size:16px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.hsw i{font-style:normal;display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
+.sdots{display:flex;justify-content:center;gap:7px;margin-bottom:12px}
+.sdots b{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.28);transition:width .3s,background .3s}
+.sdots b.on{width:22px;background:var(--grad)}
+.capn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.capn div b{font-size:24px}.capn div span{font-size:13.5px;display:block;margin-top:2px}
+.steps{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:40px calc(-1*max(4vw,16px)) 0;padding:0 max(4vw,16px) 4px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.st{flex:0 0 80%;scroll-snap-align:center}
+.gl{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 16px}
+.gl div span{font-size:14px}
+.dft{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 20px 20px;text-align:center}
+.dft div{grid-column:1/-1;min-width:0;margin-bottom:4px}
+.dft b{font-size:19px}.dft small{font-size:15px}
+.dft .btn{width:100%;height:48px;padding:0 12px}
+.soon{padding:20px 22px}.soon h3{font-size:27px;max-width:14ch}.soon p{font-size:15px}
+.vid{aspect-ratio:auto;min-height:300px}
+
 }
 </style>
 
@@ -475,7 +487,7 @@ footer{font-size:14px}footer a{font-size:15px}
 <div class="ctas"><button class="btn w" data-demo><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>See a demo</button><a class="btn ol" href="#pricing">View pricing</a></div>
 <p class="cnote"><i><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span><b>43× cheaper</b> than a sales rep</span></p>
 <div class="devfit" id="devfit"><div class="devs" id="devs" aria-label="Techy selling on Instagram, Messenger, TikTok, YouTube, text and email (sample conversations)"></div></div>
-<p class="swipe">Swipe to see every channel →</p>
+<div class="swipe hsw"><div class="sdots" id="sdots"></div><span>Swipe to see every channel <i>→</i></span></div>
 <div class="stats">
 <div><b class="g">4 sec</b><span>Average reply time</span></div>
 <div><b class="g">24/7</b><span>Never offline, never off sick</span></div>
@@ -493,7 +505,7 @@ footer{font-size:14px}footer a{font-size:15px}
 <div class="lgc"><div class="lm"><svg viewBox="0 0 24 24" role="img" aria-label="Stripe"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg>Stripe</div><b>Stripe</b><span>Billing and payments</span></div>
 </div>
 <p class="cap">Techy runs on the same cloud, AI and messaging networks that carry billions of messages every day. It scales from your first 100 conversations to millions a month, without slowing down and without missing a reply.</p>
-<div class="capn"><div><b>Millions</b><span>of messages a month</span></div><div><b>Thousands</b><span>of conversations at once</span></div><div><b>99.9%</b><span>of the time online</span></div></div>
+<div class="capn"><div><b>Millions</b><span>of messages a month</span></div><div><b>Thousands</b><span>of conversations at once</span></div><div><b>Billions</b><span>of messages a day</span></div></div>
 <div class="cta"><button class="btn" data-demo><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>See a demo</button><a class="lk" href="#pricing">View pricing</a></div>
 <p class="cnote"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></i><span><b>Millions of messages</b> a month, at full speed</span></p>
 </div></section>
@@ -589,7 +601,7 @@ footer{font-size:14px}footer a{font-size:15px}
 <div class="st"><div class="num">Step<b>02</b></div><h3>Techy learns your brand</h3><p>Products, prices, policies and your brand voice, from what you already have.</p></div>
 <div class="st"><div class="num">Step<b>03</b></div><h3>Set your rules</h3><p>Offers, hours, follow-up timing, and when to hand a chat to your team.</p></div>
 <div class="st last"><div class="num">Step<b>04</b></div><h3>Go live and sell</h3><p>Live within 24 hours. Watch the sales come in from your dashboard.</p></div>
-</div>
+</div><p class="swipe pswipe">Swipe through the steps →</p>
 <div class="get"><div><h3>What you get</h3><p>Everything a top sales team has, built in.</p></div>
 <div class="gl" id="gl"></div></div>
 <div class="cta"><a class="btn" href="#pricing">Onboard Techy</a><button class="lk" data-demo>See a demo</button></div>
@@ -758,6 +770,9 @@ hb.addEventListener('click',()=>mset(hb.getAttribute('aria-expanded')!=='true'))
 mn.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>mset(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')mset(false)});
 if(matchMedia('(max-width:700px)').matches){requestAnimationFrame(()=>{const pl=$('plans'),f=pl.querySelector('.pl.f');if(f)pl.scrollLeft=f.offsetLeft-(pl.clientWidth-f.clientWidth)/2})}
+
+(()=>{const fit=$('devfit'),sd=$('sdots');if(!fit||!sd)return;const n=fit.querySelectorAll('.dv').length;sd.innerHTML='<b></b>'.repeat(n);const ds=sd.children;
+const up=()=>{const i=Math.round(fit.scrollLeft/fit.clientWidth);[...ds].forEach((d,k)=>d.classList.toggle('on',k===i))};fit.addEventListener('scroll',up,{passive:true});setTimeout(up,300)})();
 const dlg=$('demo');
 document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}));
 dlg.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>dlg.close()));
