@@ -62,6 +62,8 @@ section:not(.grey):not(.infra):not(.dk) .cnote{--bg:var(--grey);--bd:transparent
 .dk .cnote span,.hero .cnote span{color:#f5f5f7}
 .vtxt .cnote{justify-content:flex-start}
 .logo{width:30px;height:30px;flex:none}
+.tdots circle{animation:tpulse 1.4s ease-in-out infinite}.tdots circle:nth-child(2){animation-delay:.18s}.tdots circle:nth-child(3){animation-delay:.36s}.tdots circle:nth-child(4){animation-delay:.54s}.tdots circle:nth-child(5){animation-delay:.72s}@keyframes tpulse{0%,100%{opacity:1}50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.tdots circle{animation:none}}
+
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(0,0,0,.78);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);color:#f5f5f7;border-bottom:1px solid rgba(255,255,255,.1)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:31}
@@ -471,11 +473,11 @@ footer{font-size:14px}footer a{font-size:15px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff5ff"/><stop offset=".5" stop-color="#2fd3e6"/><stop offset="1" stop-color="#2f8bff"/></linearGradient></defs>
-<symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9.5" fill="#0b0b0c"/><rect x=".5" y=".5" width="31" height="31" rx="9" fill="none" stroke="url(#tg)" stroke-opacity=".55"/><path d="M8.3 6.9h15.4v3.9h-5.6v14.6h-4.2V10.8H8.3z" fill="url(#tg)"/></symbol>
+<symbol id="logo" viewBox="0 0 32 32"><circle cx="6" cy="8.5" r="3.3" fill="#38d3ec"/><circle cx="16" cy="8.5" r="3.3" fill="#1bbad8"/><circle cx="26" cy="8.5" r="3.3" fill="#1d9ae8"/><circle cx="16" cy="17.2" r="3.3" fill="#2f7bff"/><circle cx="16" cy="25.9" r="3.3" fill="#2f5bff"/></symbol>
 </svg>
 
 <div class="nav pad"><div class="wrap navin">
-<a class="mark" href="#top"><svg class="logo"><use href="#logo"/></svg>Techy</a>
+<a class="mark" href="#top"><svg class="logo tdots" viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="8.5" r="3.3" fill="#8ff5ff"/><circle cx="16" cy="8.5" r="3.3" fill="#2fd3e6"/><circle cx="26" cy="8.5" r="3.3" fill="#2fb0f0"/><circle cx="16" cy="17.2" r="3.3" fill="#2f8bff"/><circle cx="16" cy="25.9" r="3.3" fill="#2f6bff"/></svg>Techy</a>
 <nav><a href="#why">Why Techy</a><a href="#cost">Cost</a><a href="#channels">Channels</a><a href="#voice">Brand voice</a><a href="#onboard">How it works</a><a href="#pricing">Pricing</a></nav>
 <div class="r"><a href="#pricing">Sign in</a><button class="btn w" data-demo><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>See a demo</button><button class="hb" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
 </div></div>
@@ -647,7 +649,7 @@ footer{font-size:14px}footer a{font-size:15px}
 </div></section>
 
 <section class="sec pad end" id="start"><div class="wrap">
-<svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+<svg class="logo tdots" viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="8.5" r="3.3" fill="#8ff5ff"/><circle cx="16" cy="8.5" r="3.3" fill="#2fd3e6"/><circle cx="26" cy="8.5" r="3.3" fill="#2fb0f0"/><circle cx="16" cy="17.2" r="3.3" fill="#2f8bff"/><circle cx="16" cy="25.9" r="3.3" fill="#2f6bff"/></svg>
 <h2>Onboard <span class="g">Techy</span> today.</h2>
 <p>Go live in 24 hours and start selling.</p>
 <div class="ctas"><a class="btn w" href="#pricing">Get started</a><button class="btn ol" data-demo>See a demo</button></div>
